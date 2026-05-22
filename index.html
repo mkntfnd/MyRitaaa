@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!--
+  photo1.jpg → Rita qui pose
+  photo2.jpg → Rita en clown 🤡
+  photo3.jpg → tes bras / biceps
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour toi 🌷</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap');
+:root{--cream:#fdf6f0;--pink:#e8748f;--pink2:#f4a0b5;--pink3:#fddde6;--warm:#6b3040;--muted:#c09090;--border:rgba(232,116,143,.2);--glow:rgba(232,116,143,.25);}
+*{margin:0;padding:0;box-sizing:border-box;}html,body{height:100%;}
+body{background:var(--cream);font-family:'Quicksand',sans-serif;color:var(--warm);overflow:hidden;}
+.leaf{position:fixed;pointer-events:none;z-index:0;animation:fall linear infinite;opacity:.4;}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:.5}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:10;opacity:0;pointer-events:none;transition:opacity .7s ease;overflow-y:auto;}
+.screen.active{opacity:1;pointer-events:all;}
+.card{background:rgba(255,255,255,.82);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:28px;padding:32px 26px;max-width:400px;width:100%;text-align:center;box-shadow:0 12px 50px rgba(232,116,143,.12);}
+.prog{display:flex;gap:6px;justify-content:center;margin-bottom:22px;}
+.pd{width:22px;height:3px;border-radius:2px;background:rgba(232,116,143,.15);transition:background .4s;}
+.pd.on{background:var(--pink);}
+.title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,5vw,2.2rem);color:var(--pink);line-height:1.2;margin-bottom:14px;}
+.italic{font-style:italic;}
+.body-txt{font-size:.88rem;color:#9a5f6a;line-height:1.9;margin-bottom:18px;}
+em{color:var(--muted);font-style:italic;}
+.btn{background:linear-gradient(135deg,var(--pink2),var(--pink));border:none;border-radius:50px;padding:13px 30px;color:#fff;font-family:'Quicksand',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 6px 22px var(--glow);transition:transform .2s,box-shadow .2s;}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 28px var(--glow);}
+
+/* museum */
+.museum-frame{position:relative;margin:0 auto 6px;max-width:260px;width:100%;}
+.frame-border{border:8px solid #e8d5b0;border-radius:4px;box-shadow:0 2px 0 #c8b090,0 4px 0 #b09070,inset 0 0 20px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.18);overflow:hidden;background:#f5ede0;}
+.frame-border img{width:100%;display:block;object-fit:cover;max-height:280px;filter:saturate(1.05) contrast(1.03);}
+.frame-placeholder{width:100%;height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted);font-size:.72rem;background:#faf3ea;}
+.museum-label{font-family:'Playfair Display',serif;font-style:italic;font-size:.78rem;color:var(--muted);margin-top:10px;letter-spacing:.06em;}
+
+/* reveal btn museum */
+.reveal-btn{border:1.5px dashed var(--border);border-radius:18px;padding:16px 22px;cursor:pointer;background:rgba(244,160,181,.06);transition:border-color .3s,background .3s,transform .2s;display:inline-block;margin-bottom:14px;}
+.reveal-btn:hover{border-color:var(--pink);background:rgba(244,160,181,.13);transform:scale(1.02);}
+.reveal-btn-txt{font-size:.92rem;color:var(--pink);font-weight:600;}
+.reveal-btn-sub{font-size:.7rem;color:var(--muted);margin-top:3px;}
+#museum-reveal{display:none;animation:up .7s ease both;}
+
+/* quote */
+.quote{border-left:3px solid var(--pink2);background:rgba(244,160,181,.07);border-radius:0 14px 14px 0;padding:16px 18px;text-align:left;margin:16px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--warm);line-height:1.7;}
+
+/* arms page */
+.eye-btn{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#fddde6,var(--pink2));border:none;font-size:2.5rem;cursor:pointer;box-shadow:0 0 0 0 var(--glow);animation:pulse 2.2s ease-in-out infinite;transition:transform .2s;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.eye-btn:hover{transform:scale(1.1);}
+.eye-btn:active{transform:scale(.93);}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,116,143,.4)}50%{box-shadow:0 0 0 16px rgba(232,116,143,0)}}
+.arms-wrap{display:none;animation:up .6s ease both;margin-top:14px;}
+.arms-frame{border-radius:18px;overflow:hidden;max-width:100%;margin:0 auto;box-shadow:0 10px 35px rgba(232,116,143,.2);border:1px solid var(--border);}
+.arms-frame img{width:100%;display:block;object-fit:cover;max-height:520px;}
+.dw-txt{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--pink);margin-top:12px;}
+
+/* quiz */
+.funny-frame{border-radius:18px;overflow:hidden;max-width:200px;margin:0 auto 18px;box-shadow:0 8px 28px rgba(232,116,143,.15);border:1px solid var(--border);}
+.funny-frame img{width:100%;display:block;object-fit:cover;max-height:220px;}
+.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.qc{background:rgba(244,160,181,.08);border:1px solid var(--border);border-radius:13px;padding:12px 8px;font-family:'Quicksand',sans-serif;font-size:.85rem;color:var(--warm);cursor:pointer;font-weight:600;transition:border-color .2s,background .2s,transform .15s;line-height:1.3;}
+.qc:hover{border-color:var(--pink);background:rgba(244,160,181,.15);transform:scale(1.03);}
+.qc.wrong{animation:shake .4s;border-color:#e05070!important;background:rgba(220,50,80,.1)!important;}
+.qc.ok{border-color:var(--pink)!important;background:rgba(244,160,181,.25)!important;}
+.qc:disabled{cursor:default;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.quiz-result{display:none;margin-top:14px;font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--pink);animation:up .5s ease both;line-height:1.5;}
+
+/* final */
+.final-tulip{font-size:2rem;animation:sway 3s ease-in-out infinite;display:inline-block;}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+/* particles */
+.ptc{position:fixed;pointer-events:none;z-index:9999;animation:pf var(--dur) ease forwards;}
+@keyframes pf{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2) rotate(var(--rot))}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<!-- S0 INTRO -->
+<div class="screen active" id="s0">
+  <div class="card">
+    <div class="final-tulip" style="font-size:2rem;margin-bottom:14px">🌷</div>
+    <div class="title italic">Ma chérie,<br>avant que tu partes.</div>
+    <p class="body-txt">
+      Avant tout le reste,<br>
+      avant cette journée,<br>
+      j'avais besoin que tu lises ça.<br><br>
+      <em>Je t'aime de tout mon cœur et de toute mon âme. 💕</em>
+    </p>
+    <button class="btn" onclick="go(1)">J'ouvre 🌸</button>
+  </div>
+</div>
+
+<!-- S1 MUSÉE -->
+<div class="screen" id="s1">
+  <div class="card">
+    <div class="prog"><div class="pd on"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div></div>
+    <p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px">✦ Collection Privée ✦</p>
+
+    <div class="reveal-btn" onclick="revealMuseum()" id="reveal-trigger">
+      <div class="reveal-btn-txt">🖼️ Afficher la plus belle œuvre d'art</div>
+      <div class="reveal-btn-sub">Collection permanente · Pièce unique</div>
+    </div>
+
+    <div id="museum-reveal">
+      <div class="museum-frame">
+        <div class="frame-border">
+          <img src="photo1.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="frame-placeholder" style="display:none">🖼️<span>photo1.jpg</span></div>
+        </div>
+      </div>
+      <div class="museum-label" style="font-family:'Playfair Display',serif;font-style:italic">
+        <em>"My muse"</em>
+      </div>
+      <p class="body-txt" style="margin-top:16px">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--warm);line-height:1.8">
+          "Je crois qu'une partie de mon cœur<br>
+          t'a transformée en refuge…<br>
+          l'autre en inspiration."
+        </span><br><br>
+        <em>T'es tout ce que j'admire, mon amour. 🌷</em>
+      </p>
+      <button class="btn" onclick="go(2)">La suite 💕</button>
+    </div>
+  </div>
+</div>
+
+<!-- S2 MESSAGE -->
+<div class="screen" id="s2">
+  <div class="card">
+    <div class="prog"><div class="pd on"></div><div class="pd on"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div></div>
+    <div class="title italic">Ce que j'avais<br>envie de te dire.</div>
+    <div class="quote">
+      "Je serai toujours là pour toi, ma chérie.<br>
+      Pas parce que je le dois.<br>
+      Parce que c'est là où j'ai le plus envie d'être."
+    </div>
+    <p class="body-txt">
+      Ça ne sera pas facile je sais,<br>
+      mais tu es la plus courageuse.<br>
+      Je reste avec toi et ça ne changera jamais<br>
+      <em>(mais bien joué pour le prank).</em><br><br>
+      Je pense très fort à toi mon amour,<br>
+      tout se passera bien inchallah je suis avec toi,<br>
+      ma princesse. 💕<br><br>
+      <em>N'oublie jamais à quel point je t'aime.</em>
+    </p>
+    <button class="btn" onclick="go(3)">Continue 🌸</button>
+  </div>
+</div>
+
+<!-- S3 BRAS -->
+<div class="screen" id="s3">
+  <div class="card">
+    <div class="prog"><div class="pd on"></div><div class="pd on"></div><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div>
+    <div class="title italic">Envie de te<br>remonter le moral ?</div>
+    <p class="body-txt" style="margin-bottom:22px">👇</p>
+    <button class="eye-btn" id="eyebtn" onclick="showArms()">👀</button>
+    <div class="arms-wrap" id="arms-wrap">
+      <div class="arms-frame">
+        <img src="photo3.jpg" alt="" onerror="this.parentElement.innerHTML='<div style=padding:30px;text-align:center;font-size:.8rem;color:var(--muted)>photo3.jpg 💪</div>'">
+      </div>
+      <div class="dw-txt">dw. 🌷</div>
+      <button class="btn" style="margin-top:18px" onclick="go(4)">Suite 😂</button>
+    </div>
+  </div>
+</div>
+
+<!-- S4 QUIZ CLOWN -->
+<div class="screen" id="s4">
+  <div class="card">
+    <div class="prog"><div class="pd on"></div><div class="pd on"></div><div class="pd on"></div><div class="pd on"></div><div class="pd"></div></div>
+    <div class="title italic">Petite question<br>pour toi. 🤡</div>
+    <div class="funny-frame">
+      <img src="photo2.jpg" alt="" onerror="this.parentElement.innerHTML='<div style=padding:28px;text-align:center;font-size:2.5rem>🤡</div>'">
+    </div>
+    <p style="font-size:.88rem;color:#9a5f6a;line-height:1.7;margin-bottom:4px">
+      Dans le roman <em>"L'ombre d'Adeline"</em>,<br>quel est le chapitre préféré de Rita ? 📖
+    </p>
+    <div class="quiz-choices" id="quiz">
+      <button class="qc" onclick="qchk(this,true)">Chapitre 16 🔫</button>
+      <button class="qc" onclick="qchk(this,true)">Chapitre 30 🪞</button>
+      <button class="qc" onclick="qchk(this,true)">Chapitre 34 🌲</button>
+      <button class="qc" onclick="qchk(this,true)">Chapitre 40 👨‍🦯</button>
+    </div>
+    <div class="quiz-result" id="qres">
+      Ah booon ?? Bah toutes les réponses étaient correctes 👨‍🦯👨‍🦯<br>COURS MAINTENANT
+    </div>
+    <button class="btn" id="quiz-next" style="display:none;margin-top:14px" onclick="go(5)">Dernier message 🌷</button>
+  </div>
+</div>
+
+<!-- S5 FINAL -->
+<div class="screen" id="s5">
+  <div class="card">
+    <div class="final-tulip">🌷</div>
+    <div style="border-radius:18px;overflow:hidden;max-width:240px;margin:14px auto 16px;box-shadow:0 8px 28px rgba(232,116,143,.18);border:1px solid var(--border);">
+      <img src="photo4.jpg" style="width:100%;display:block;object-fit:cover;max-height:260px" alt="" onerror="this.parentElement.innerHTML='<div style=padding:28px;text-align:center;font-size:.75rem;color:var(--muted)>🌷<br>photo4.jpg</div>'">
+    </div>
+    <div class="title italic" style="margin-top:12px">Courage<br>ma chérie.</div>
+    <p class="body-txt" style="margin-top:6px">
+      J'espère que j'ai réussi à te faire esquisser un sourire.<br><br>
+      Courage mon amour, tout se passera bien<br>
+      et je suis là, je ne bouge pas.<br><br>
+      Pense fort à moi et je serai tjr à tes côtés,<br>
+      c'est notre langage désormais.<br><br>
+      <span style="font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--pink)">Je t'aime. 🌷</span>
+    </p>
+  </div>
+</div>
+
+<script>
+/* BG */
+const ems=['🌷','🌸','💕','🌺'];
+const bg=document.getElementById('bg');
+for(let i=0;i<14;i++){
+  const p=document.createElement('div');p.className='leaf';
+  p.textContent=ems[i%ems.length];
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(.7+Math.random()*.8)+'rem';
+  p.style.animationDuration=(9+Math.random()*12)+'s';
+  p.style.animationDelay=(Math.random()*14)+'s';
+  bg.appendChild(p);
+}
+
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('s'+n);
+  el.classList.add('active');
+  setTimeout(()=>{el.scrollTop=0;},30);
+}
+
+function revealMuseum(){
+  document.getElementById('reveal-trigger').style.display='none';
+  document.getElementById('museum-reveal').style.display='block';
+  burst({left:innerWidth/2-30,top:innerHeight/2,width:60,height:60},14);
+}
+
+function showArms(){
+  document.getElementById('eyebtn').style.display='none';
+  document.getElementById('arms-wrap').style.display='block';
+  burst({left:innerWidth/2-30,top:innerHeight/2,width:60,height:60},12);
+}
+
+function qchk(btn,ok){
+  const all=document.querySelectorAll('.qc');
+  if(!ok){btn.classList.add('wrong');setTimeout(()=>btn.classList.remove('wrong'),500);return;}
+  all.forEach(b=>{b.disabled=true;});
+  btn.classList.add('ok');
+  burst(btn.getBoundingClientRect(),12);
+  setTimeout(()=>{
+    document.getElementById('qres').style.display='block';
+    setTimeout(()=>{document.getElementById('quiz-next').style.display='inline-block';},700);
+  },500);
+}
+
+const EM=['🌷','🌸','💕','💖','🌺','✨'];
+function burst(r,n=12){
+  const bx=r.left+r.width/2,by=r.top+r.height/2;
+  for(let i=0;i<n;i++){
+    const el=document.createElement('div');el.className='ptc';
+    el.textContent=EM[Math.floor(Math.random()*EM.length)];
+    const a=Math.random()*Math.PI*2,d=55+Math.random()*110;
+    el.style.cssText=`left:${bx}px;top:${by}px;--tx:${Math.cos(a)*d}px;--ty:${Math.sin(a)*d-40}px;--rot:${Math.random()*360}deg;--dur:${1+Math.random()*.7}s;animation-delay:${Math.random()*.2}s;font-size:${.9+Math.random()*.8}rem;position:fixed;`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),2000);
+  }
+}
+</script>
+</body>
+</html>
